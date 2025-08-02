@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire Jojo!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@700&display=swap');
+        
+        .card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: all 0.8s ease;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+        }
+        
+        .card.open .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .photo-popup {
+            transition: all 0.5s ease-out;
+            z-index: 10;
+        }
+        
+        .card.open .photo-popup {
+            transform: scale(1.2) translateY(-50px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 8s ease infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+        
+        .message-continue {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .card.open .message-continue {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.8s;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-100 to-purple-100 p-4">
+    <div class="card relative w-full max-w-md h-96 md:h-[500px] cursor-pointer" id="birthdayCard">
+        <div class="card-inner">
+            <!-- Front of the card -->
+            <div class="card-front bg-gradient-to-br from-pink-500 to-purple-600 text-white">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')] bg-cover bg-center opacity-30 rounded-2xl"></div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 z-10 font-[Comic Neue]">Clique pour ouvrir!</h1>
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white overflow-hidden z-10">
+                    <img src="/jojo.jpg" alt="Jojo" class="w-full h-full object-cover">
+                </div>
+                <p class="mt-6 text-lg md:text-xl z-10 font-[Comic Neue]">Une surprise t'attends...</p>
+            </div>
+            
+            <!-- Back of the card -->
+            <div class="card-back bg-gradient-to-br from-yellow-400 to-pink-500">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80')] bg-cover bg-center opacity-20 rounded-2xl"></div>
+                <div class="photo-popup w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white overflow-hidden mb-6">
+                    <img src="/jojo.jpg" alt="Jojo" class="w-full h-full object-cover">
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 rainbow-text font-[Pacifico]">Joyeux Anniversaire Jojo!</h1>
+       <div class="relative w-full h-64 bg-pink-400 rounded-2xl shadow-xl p-4">
+  <div class="absolute inset-0 overflow-y-auto scrollbar-thin scrollbar-thumb-pink-300 p-4">
+    <p class="text-white font-[Comic Neue] text-base leading-relaxed whitespace-pre-line">
+    Joyeux anniversaire jojo 🥳🥳🎉🎊!<br>
+Je te souhaite tout le bonheur que tu mérites... Même si t'es contre mon bonheur 🤧.<br>
+En tout cas ce qui est sûr c'est que t'es la définition quasi parfaite de Bitch (belle, intelligente, talentueuse, charismatique, honnête) du coup j'espère que ce jour sera mémorable pour toi, que tu seras bombardée de cadeaux et de bénédictions 🙏🙌🤞 qu'on pourra partager 🌝.
+<br />Tout ce bla bla pour dire que j'ai passé une superbe année avec toi et que tues une de mes meilleures amies 🥰 sachant que je n'aime pas spécialement les filles 🤢🤮🤒😷 donc reste comme tu es c'est à dire "jojo" et ma cuisinière préférée 🙈😊 <br> 
+P.S: tu me dois des spaghettis et tu nous dois le couscous 💁🏽
+    </p>
+    <p class="mt-3 text-white text-xl text-center">🎂 🎉</p>
+  </div>
+</div>
+</div>
+            </div>
+        </div>
+    </div>
+    
+    <audio id="birthdayAudio" loop>
+        <source src="/Hero_Too_Performance___My_Hero_Academia(256k)(2).mp3" type="audio/mpeg">
+        <!-- Remplacez par un véritable OST de Naruto -->
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.getElementById('birthdayCard');
+            const audio = document.getElementById('birthdayAudio');
+            let confettiActive = false;
+            
+            card.addEventListener('click', function() {
+                this.classList.toggle('open');
+                
+                if (this.classList.contains('open')) {
+                    // Play music
+                    audio.play();
+                    
+                    // Create confetti if not already active
+                    if (!confettiActive) {
+                        createConfetti();
+                        confettiActive = true;
+                    }
+                } else {
+                    // Pause music when closing
+                    audio.pause();
+                }
+            });
+            
+            function createConfetti() {
+                const colors = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff', '#4b0082', '#9400d3'];
+                const container = document.body;
+                
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.opacity = '0';
+                    container.appendChild(confetti);
+                    
+                    // Animate confetti
+                    animateConfetti(confetti);
+                }
+            }
+            
+            function animateConfetti(confetti) {
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 5;
+                
+                setTimeout(() => {
+                    confetti.style.opacity = '1';
+                    confetti.style.transform = `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`;
+                    confetti.style.transition = `all ${duration}s linear`;
+                    
+                    setTimeout(() => {
+                        confetti.style.opacity = '0';
+                        setTimeout(() => {
+                            confetti.remove();
+                            // Create new confetti to keep it going
+                            if (card.classList.contains('open')) {
+                                createConfetti();
+                            }
+                        }, 1000);
+                    }, duration * 1000);
+                }, delay * 1000);
+            }
+        });
+    </script>
+</body>
+</html>
